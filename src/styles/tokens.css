@@ -1,0 +1,23 @@
+:root {
+  --jade: #1b8a6b;
+  --jade-dark: #136a52;
+  --cream: #f4efe0;
+  --cream-card: #fbf8ef;
+  --marigold: #e5a93c;
+  --marigold-soft: #f0be5e;
+  --sage: #204e43;
+  --pine-ink: #16201d;
+
+  --ink: #16201d;
+  --ink-soft: #41514c;
+
+  --lime: #76be37;
+  --lime-dark: #5ea024;
+  --amber: #d97706;
+
+  --font-display: 'Rubik', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'JetBrains Mono', monospace;
+  --container: 1140px;
+}
