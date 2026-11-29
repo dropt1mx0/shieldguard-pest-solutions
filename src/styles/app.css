@@ -1318,9 +1318,19 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(92px, 8.2vw, 128px);
+  z-index: 2;
+  width: clamp(88px, 8.2vw, 128px);
   will-change: transform, opacity;
   filter: drop-shadow(0 14px 20px rgba(22, 32, 29, 0.34));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.spray-can-wrap.is-dragging {
+  z-index: 4;
+  cursor: grabbing;
+  filter: drop-shadow(0 20px 28px rgba(22, 32, 29, 0.46));
 }
 
 .spray-can-svg {
@@ -1329,9 +1339,28 @@
   overflow: visible;
 }
 
+.spray-mist-particles {
+  animation: sg-mist-stream 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes sg-mist-stream {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(6px, 0, 0);
+    opacity: 1;
+  }
+}
+
 .spray-can__cleared {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   margin-top: -6px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: #16201d;
   color: #6ee7b7;
@@ -1341,25 +1370,43 @@
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
+  animation: sg-cleared-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sg-cleared-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 .roach-wrap {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: clamp(54px, 5vw, 76px);
   will-change: transform, opacity;
   filter: drop-shadow(0 10px 14px rgba(22, 32, 29, 0.34));
 }
 
+.roach-wrap.is-hit {
+  filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.85));
+}
+
 .roach-svg {
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
 .roach-alert {
   position: absolute;
-  top: -18px;
+  top: -20px;
   left: 50%;
   width: 24px;
   height: 24px;
@@ -1372,6 +1419,18 @@
   display: grid;
   place-items: center;
   border: 2px solid #16201d;
+  animation: sg-alert-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sg-alert-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 .chase-hud {
