@@ -1508,7 +1508,7 @@
 @media (max-width: 1040px) {
   .topbar__nav,
   .topbar__phone,
-  .fx-btn {
+  .topbar__actions .fx-btn {
     display: none;
   }
 
@@ -1526,6 +1526,18 @@
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .topbar {
+    padding: 10px 0;
+  }
+
+  .topbar__brand-copy strong {
+    font-size: 1rem;
+  }
+
   .topbar__cta {
     display: none;
   }
@@ -1533,13 +1545,198 @@
   .topbar__burger {
     display: grid;
     place-items: center;
+    min-width: 40px;
+    min-height: 40px;
   }
 
-  .pest-grid,
+  .topbar__mobile-cta {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .band--jade {
+    padding-top: 76px;
+  }
+
+  .band-pad {
+    padding-top: 38px;
+    padding-bottom: 34px;
+  }
+
+  .band-divider {
+    margin-top: 4px;
+  }
+
+  .divider-svg {
+    height: 52px;
+  }
+
+  .hero-layout {
+    gap: 20px;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .hero-trust-row {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hero-pill {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+
+  .hero-license {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .hero-heading {
+    font-size: clamp(2.1rem, 9.2vw, 2.75rem);
+    margin-bottom: 12px;
+  }
+
+  .hero-copy {
+    font-size: 0.94rem;
+    line-height: 1.52;
+    margin-bottom: 18px;
+  }
+
+  .hero-btn-group {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .hero-btn-group .ink-btn {
+    flex: 1 1 auto;
+    padding: 11px 14px;
+    font-size: 0.85rem;
+  }
+
+  .hero-note-row {
+    font-size: 1.25rem;
+  }
+
+  .diorama-svg {
+    max-width: 340px;
+  }
+
+  .diorama-stamp {
+    top: 0;
+    right: 4px;
+    padding: 5px 10px;
+  }
+
+  .diorama-stamp span {
+    font-size: 0.58rem;
+  }
+
+  .diorama-stamp strong {
+    font-size: 1.15rem;
+  }
+
+  .band-header {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .band-header h2 {
+    font-size: clamp(1.65rem, 6.8vw, 2.1rem);
+  }
+
+  .band-header p {
+    font-size: 0.9rem;
+  }
+
+  .pest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pest-tile {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .pest-tile__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .pest-icon-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pest-tile__price {
+    font-size: 0.68rem;
+  }
+
+  .pest-tile strong {
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+
+  .pest-tile small {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .pest-tile__eta {
+    font-size: 0.62rem;
+  }
+
+  .clipboard-sheet {
+    padding: 20px 16px 18px;
+  }
+
+  .clipboard-sheet__head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .clipboard-price {
+    text-align: left;
+  }
+
   .clipboard-cols,
-  .city-grid,
   .ticket-row {
     grid-template-columns: 1fr;
+  }
+
+  .clipboard-footer .ink-btn {
+    width: 100%;
+  }
+
+  .services-cards {
+    gap: 16px;
+  }
+
+  .service-poster {
+    padding: 18px 16px;
+  }
+
+  .service-poster h3 {
+    font-size: 1.18rem;
+  }
+
+  .service-poster__price {
+    padding: 8px 12px;
+  }
+
+  .service-poster__price strong {
+    font-size: 1.35rem;
+  }
+
+  .guarantee-strip {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .zip-panel {
+    padding: 14px;
   }
 
   .zip-panel__bar {
@@ -1551,7 +1748,110 @@
     width: 100%;
   }
 
+  .city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .city-card {
+    padding: 9px 10px;
+  }
+
+  .field-tablet__bezel {
+    padding: 11px;
+  }
+
+  .field-tablet__top {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.68rem;
+  }
+
+  .radar-node__label {
+    font-size: 0.52rem;
+    padding: 1px 3px;
+  }
+
+  .field-tablet__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 0.68rem;
+  }
+
+  .order-layout {
+    gap: 24px;
+  }
+
+  .ticket-card__stub {
+    padding: 10px 14px;
+    font-size: 0.68rem;
+    gap: 8px;
+  }
+
+  .ticket-card__stub strong {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  .ticket-form {
+    padding: 18px 16px 20px;
+    gap: 12px;
+  }
+
+  .ticket-field input,
+  .ticket-field select {
+    font-size: 1rem;
+    padding: 10px 12px;
+  }
+
+  .site-footer {
+    padding: 16px 16px 76px;
+    font-size: 0.78rem;
+  }
+
+  .chase-hud {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 5px 8px 5px 10px;
+    gap: 8px;
+  }
+
+  .chase-hud__status {
+    font-size: 0.68rem;
+  }
+
   .chase-hud__bar {
     display: none;
+  }
+
+  .chase-hud__btn {
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .spray-can-wrap {
+    width: clamp(64px, 16.5vw, 82px);
+  }
+
+  .spray-can__cleared {
+    font-size: 0.56rem;
+    padding: 3px 7px;
+  }
+
+  .roach-wrap {
+    width: clamp(42px, 11vw, 52px);
+  }
+}
+
+@media (max-width: 340px) {
+  .pest-grid,
+  .city-grid {
+    grid-template-columns: 1fr;
   }
 }

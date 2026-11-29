@@ -180,13 +180,26 @@ export const App: React.FC = () => {
               </a>
               <button
                 type="button"
-                className="fx-btn is-on"
+                className={`fx-btn ${fxEnabled ? 'is-on' : ''}`}
                 onClick={() => setFxEnabled((v) => !v)}
               >
-                Spray Chase Animation: {fxEnabled ? 'ON' : 'OFF'}
+                <Sparkles size={13} />
+                <span>Spray Chase Animation: {fxEnabled ? 'ON' : 'OFF'}</span>
               </button>
-              <a href="tel:+15555555555" className="topbar__mobile-phone">
+              <a
+                href="tel:+15555555555"
+                className="topbar__mobile-phone"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Call Dispatch: {US_PHONE}
+              </a>
+              <a
+                href="#request"
+                className="ink-btn ink-btn--amber topbar__mobile-cta"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Book Free Audit</span>
+                <ArrowUpRight size={15} />
               </a>
             </div>
           </div>

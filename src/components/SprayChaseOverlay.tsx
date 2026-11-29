@@ -370,7 +370,10 @@ export function SprayChaseOverlay({ enabled }: SprayChaseOverlayProps) {
   if (!enabled) return null;
 
   const { vw, vh } = viewport;
-  const canWidthPx = clamp(vw * 0.082, 88, 128);
+  const isMobile = vw <= 640;
+  const canWidthPx = isMobile
+    ? clamp(vw * 0.165, 64, 82)
+    : clamp(vw * 0.082, 88, 128);
 
   // Scroll-driven positions (baseline)
   const roachPt = getRoachPoint(progress);
@@ -379,15 +382,15 @@ export function SprayChaseOverlay({ enabled }: SprayChaseOverlayProps) {
   const scrollRoachAngle = getRoachAngle(progress, vw, vh);
   const scrollRoachOpacity = roachPt.opacity;
 
-  const chaseOffsetX = clamp(vw * 0.135, 96, 170);
-  const chaseOffsetY = clamp(vh * 0.145, 76, 125);
+  const chaseOffsetX = isMobile ? clamp(vw * 0.19, 68, 96) : clamp(vw * 0.135, 96, 170);
+  const chaseOffsetY = isMobile ? clamp(vh * 0.11, 66, 94) : clamp(vh * 0.145, 76, 125);
 
   const getChaseCanPos = (p: number) => {
     const r = getRoachPoint(p);
     const rx = (r.xVw / 100) * vw;
     const ry = (r.yVh / 100) * vh;
     const cx = clamp(rx - chaseOffsetX, canWidthPx * 0.65, vw - canWidthPx * 1.45);
-    const cy = clamp(ry - chaseOffsetY, 88, vh - 96);
+    const cy = clamp(ry - chaseOffsetY, 82, vh - 92);
     return { x: cx, y: cy, rx, ry };
   };
 
@@ -405,8 +408,8 @@ export function SprayChaseOverlay({ enabled }: SprayChaseOverlayProps) {
     const t = progress / 0.18;
     const ready = getChaseCanPos(0.18);
     const readyAngle = computeAimAngle(ready.x, ready.y, ready.rx, ready.ry, canWidthPx);
-    const startX = Math.min(vw * 0.93, vw - 58);
-    const startY = clamp(vh * 0.25, 118, vh * 0.34);
+    const startX = isMobile ? vw - 44 : Math.min(vw * 0.93, vw - 58);
+    const startY = isMobile ? clamp(vh * 0.16, 98, 134) : clamp(vh * 0.25, 118, vh * 0.34);
     const eased = easeOutCubic(t);
     scrollCanX = lerp(startX, ready.x, eased);
     scrollCanY = lerp(startY, ready.y, eased);
@@ -429,8 +432,8 @@ export function SprayChaseOverlay({ enabled }: SprayChaseOverlayProps) {
       lastPos.ry,
       canWidthPx
     );
-    const parkX = Math.min(vw * 0.89, vw - 86);
-    const parkY = clamp(vh * 0.61, 140, vh - 110);
+    const parkX = isMobile ? vw - 58 : Math.min(vw * 0.89, vw - 86);
+    const parkY = isMobile ? clamp(vh * 0.74, 140, vh - 96) : clamp(vh * 0.61, 140, vh - 110);
     scrollCanX = lerp(lastPos.x, parkX, t);
     scrollCanY = lerp(lastPos.y, parkY, t);
     scrollCanRotate = lerp(lastAngle, 0, t);
